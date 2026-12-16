@@ -29,9 +29,14 @@ export async function POST(request: Request) {
       durationMinutes,
     } = body;
 
-    const duration = [30, 60].includes(Number(durationMinutes))
-      ? Number(durationMinutes)
-      : 30;
+    const duration = Number(durationMinutes) === 60 ? 60 : 0;
+
+    if (!duration) {
+      return NextResponse.json(
+        { error: "Consultations are one hour." },
+        { status: 400 }
+      );
+    }
 
     if (!name || !email || !message) {
       return NextResponse.json(

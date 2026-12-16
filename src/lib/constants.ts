@@ -90,7 +90,6 @@ export const lawpay = {
   operatingUrl:
     "https://secure.lawpay.com/pages/lawofficejacquelynrgoncalves/operating",
   payLinks: {
-    "30": "", // $99 — General Overview Snapshot (30 min). Paste LawPay link here.
     "60": "", // $350 — Start Working on Your Case (1 hour). Paste LawPay link here.
   } as Record<string, string>,
 };
@@ -101,14 +100,6 @@ export function getLawPayLink(durationMinutes: string | number): string {
 }
 
 export const consultationFees = [
-  {
-    title: "General Overview Snapshot",
-    minutes: 30,
-    duration: "30 min",
-    price: "$99",
-    description:
-      "A focused consultation — in person or by video — to review your situation and outline your options.",
-  },
   {
     title: "Start Working on Your Case",
     minutes: 60,
@@ -123,10 +114,7 @@ export const consultationFees = [
 export const cancellationPolicy = {
   reschedule:
     "We will kindly reschedule you if necessary once.",
-  rules: [
-    "No show (30 min) — forfeiture of fee.",
-    "No show (1 hr) → reschedule once → refund.",
-  ],
+  rules: ["No show (1 hr) → reschedule once → refund."],
 };
 
 export const navLinks = [
@@ -177,12 +165,12 @@ export const faqs = [
   {
     question: "How much does an immigration consultation cost?",
     answer:
-      "General Overview Snapshot — 30 min consultation: $99. Start Working on Your Case — 1 hour consultation: $350 (credited towards attorney fees if you retain our office). Consultations are in person at our Mystic office; video meetings are also available. During your consultation, you will receive personalized legal guidance, answers to your questions, and a better understanding of your available options and next steps.",
+      "A one-hour consultation is $350 and is credited towards attorney fees if you retain our office. Consultations are in person at our Mystic office; video meetings are also available. During your consultation, you will receive personalized legal guidance, answers to your questions, and a better understanding of your available options and next steps.",
   },
   {
     question: "What is your cancellation policy?",
     answer:
-      "We will kindly reschedule you if necessary once. No show (30 min) — forfeiture of fee. No show (1 hr) → reschedule once → refund.",
+      "We will kindly reschedule you if necessary once. No show (1 hr) → reschedule once → refund.",
   },
   {
     question: "What documents do I need for my immigration case?",

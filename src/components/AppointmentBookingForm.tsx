@@ -32,12 +32,6 @@ const CASE_TYPES = [
 
 const CONSULTATION_TYPES = [
   {
-    value: "30",
-    title: "General Overview",
-    duration: "30 min",
-    price: "$99",
-  },
-  {
     value: "60",
     title: "Start Your Case",
     duration: "1 hour",
@@ -57,7 +51,7 @@ export function AppointmentBookingForm() {
     email: "",
     phone: "",
     caseType: "",
-    consultationType: "",
+    consultationType: "60",
     message: "",
   });
 
@@ -71,13 +65,6 @@ export function AppointmentBookingForm() {
     setSelectedTime(time);
     setError("");
     setStep(2);
-  }
-
-  function handleSelectConsultationType(value: string) {
-    setForm((p) => ({ ...p, consultationType: value }));
-    // Changing session length can change which start times are open.
-    setSelectedTime(null);
-    setError("");
   }
 
   function handleBack() {
@@ -214,54 +201,28 @@ export function AppointmentBookingForm() {
       <div className="p-4 sm:p-6">
         {step === 1 ? (
           <div>
-            <p className="text-sm font-medium text-olive-900 mb-2">
-              Choose a session length
-            </p>
-            <div className="grid grid-cols-2 gap-3 mb-5">
-              {CONSULTATION_TYPES.map((c) => {
-                const active = form.consultationType === c.value;
-                return (
-                  <button
-                    key={c.value}
-                    type="button"
-                    onClick={() => handleSelectConsultationType(c.value)}
-                    aria-pressed={active}
-                    className={`rounded-xl border-2 p-3 text-left transition-colors ${
-                      active
-                        ? "border-olive-700 bg-olive-50"
-                        : "border-tan-200 bg-tan-50 hover:border-olive-400"
-                    }`}
-                  >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-olive-900">
-                        {c.title}
-                      </span>
-                      <span className="font-serif font-bold text-gold-600">
-                        {c.price}
-                      </span>
-                    </span>
-                    <span className="mt-0.5 block text-xs text-slate-500">
-                      {c.duration} · in person or video
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="mb-5 rounded-xl border border-olive-200 bg-olive-50 px-4 py-3">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-semibold text-olive-900">
+                  {CONSULTATION_TYPES[0].title}
+                </span>
+                <span className="font-serif font-bold text-gold-600">
+                  {CONSULTATION_TYPES[0].price}
+                </span>
+              </span>
+              <span className="mt-0.5 block text-xs text-slate-500">
+                {CONSULTATION_TYPES[0].duration} · in person or video. Credited toward attorney fees if you retain the office.
+              </span>
             </div>
 
-            {form.consultationType ? (
-              <AppointmentCalendar
-                selectedDate={selectedDate}
-                selectedTime={selectedTime}
-                onSelectDate={handleSelectDate}
-                onSelectTime={(time) => time && handleSelectTime(time)}
-                durationMinutes={Number(form.consultationType)}
-                embedded
-              />
-            ) : (
-              <div className="rounded-xl border border-dashed border-tan-300 bg-tan-50 p-6 text-center text-sm text-slate-500">
-                Select a session length above to see available times.
-              </div>
-            )}
+            <AppointmentCalendar
+              selectedDate={selectedDate}
+              selectedTime={selectedTime}
+              onSelectDate={handleSelectDate}
+              onSelectTime={(time) => time && handleSelectTime(time)}
+              durationMinutes={60}
+              embedded
+            />
           </div>
         ) : (
           <div>

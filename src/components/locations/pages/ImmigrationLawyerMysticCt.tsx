@@ -86,7 +86,7 @@ export default function ImmigrationLawyerMysticCt() {
             <ul className="space-y-4 text-white/80 text-sm sm:text-base">
               <li>Direct access to your attorney — no rotating case managers.</li>
               <li>Bilingual help in Spanish and Portuguese.</li>
-              <li>Transparent, flat-fee consultations starting at $99.</li>
+              <li>A one-hour consultation is $350, credited if you retain the office.</li>
               <li>In-person meetings downtown or secure video from home.</li>
             </ul>
           </div>
@@ -168,7 +168,7 @@ export default function ImmigrationLawyerMysticCt() {
           },
           {
             q: "How much does it cost to talk to a Mystic immigration lawyer?",
-            a: "A 30-minute General Overview Snapshot consultation is $99. A one-hour case-planning consultation is $350 and is credited toward your attorney fees if you retain our office. You will know exactly what you are paying before we begin.",
+            a: "A one-hour case-planning consultation is $350 and is credited toward your attorney fees if you retain our office. You will know exactly what you are paying before we begin.",
           },
           {
             q: "Can you help if I live near Mystic but not in town?",
