@@ -21,3 +21,4 @@ const res = await fetch("https://api.indexnow.org/indexnow", {
 
 console.log(`IndexNow: submitted ${urlList.length} URLs → HTTP ${res.status}`);
 if (!res.ok) process.exit(1);
+ 
